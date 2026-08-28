@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3f0e9;
+  --foreground: #17251f;
+  --ink-muted: #66736a;
+  --accent: #e4572e;
+  --line: #d6d1c5;
 }
 
 @theme inline {
@@ -12,15 +15,33 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+}
+
+button { font: inherit; }
+
+.shell { align-items: center; background: radial-gradient(circle at 12% 15%, #fffaf0 0, transparent 34%), linear-gradient(135deg, #f3f0e9 0%, #e6ece3 100%); display: flex; flex-direction: column; justify-content: center; min-height: 100vh; padding: 2rem; }
+.hero-panel { max-width: 620px; width: 100%; }
+.eyebrow { color: var(--accent); font: 700 0.72rem/1.2 Arial, sans-serif; letter-spacing: 0.18em; margin-bottom: 1.4rem; }
+h1 { font-size: clamp(4rem, 13vw, 8.5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 0.85; margin: 0; }
+.lede { color: var(--ink-muted); font: 1.1rem/1.6 Arial, sans-serif; margin: 2rem 0; max-width: 400px; }
+.status-panel { align-items: center; border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); display: flex; gap: 1rem; padding: 1.25rem 0; }
+.status-dot { background: #a4aaa4; border-radius: 50%; height: 10px; width: 10px; }
+.status-dot.is-online { background: #3c8d5a; box-shadow: 0 0 0 5px #3c8d5a22; }
+.status-label { color: var(--ink-muted); font: 700 0.68rem/1 Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
+.status-panel p { font-size: 1.1rem; margin: 0.35rem 0 0; }
+.auth-button { align-items: center; background: var(--foreground); border: 0; border-radius: 2px; color: #fffaf0; cursor: pointer; display: flex; font: 700 0.9rem/1 Arial, sans-serif; gap: 0.7rem; justify-content: center; margin-top: 2rem; min-height: 50px; padding: 0.9rem 1.4rem; transition: background 160ms ease, transform 160ms ease; }
+.auth-button:hover { background: var(--accent); transform: translateY(-2px); }
+.auth-button:disabled { cursor: wait; opacity: 0.7; }
+.github-icon { height: 19px; width: 19px; }
+.page-footer { color: #849087; font: 0.68rem Arial, sans-serif; letter-spacing: 0.12em; margin-top: 5rem; text-transform: uppercase; }
+
+@media (max-width: 520px) {
+  .shell { justify-content: flex-start; padding: 18vh 1.5rem 2rem; }
+  h1 { font-size: 4.7rem; }
+  .page-footer { margin-top: 3rem; }
 }
